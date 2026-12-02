@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 21 Birthday</title>
+    <!-- Font Scrapbook, Latin Besar, & Bubble Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600;700&family=Fredoka:wght@700&family=Great+Vibes&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Menghubungkan ke file style.css -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+    <!-- ================= LAYAR PEMBUKA: AMPLOP STIKER ================= -->
+    <div id="envelopeOverlay" class="envelope-overlay">
+        <div class="envelope-wrapper" onclick="openEnvelope()">
+            <div class="sticker-envelope" id="stickerEnvelope">
+                <div class="env-back"></div>
+                <div class="env-letter-preview">For You ♥</div>
+                <div class="env-flap-left"></div>
+                <div class="env-flap-right"></div>
+                <div class="env-flap-bottom"></div>
+                <div class="env-flap-top" id="envFlapTop"></div>
+                <div class="env-heart-seal" id="envHeartSeal">❤</div>
+            </div>
+            <p class="tap-envelope-hint" id="tapHint">Ketuk amplop untuk membuka ✉</p>
+        </div>
+    </div>
+
+    <!-- Wadah Munculnya Love Besar Saat Amplop Dibuka -->
+    <div id="heartsContainer" class="hearts-container"></div>
+
+    <!-- Wadah Efek Hujan Love Jatuh ke Bawah di Background Web -->
+    <div id="bgRainHearts" class="bg-rain-hearts" aria-hidden="true"></div>
+
+    <!-- Wadah Efek Bintang Berkilau Kedip-Kedip di Background Web -->
+    <div id="bgTwinkleStars" class="bg-twinkle-stars" aria-hidden="true"></div>
+
+    <!-- AUDIO FILE (GANTI lagu-kita.mp3 DENGAN NAMA FILE MP3 KAMU) -->
+    <audio id="bgMusic" loop>
+        <source src="lagu-kita.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SLIDE 1: HERO SECTION -->
+    <section class="bg-maroon-main">
+        <div class="container hero-center-wrapper reveal active">
+            <div class="hero-top-title">
+                <span class="hero-floating-title">Happy Birthday</span>
+            </div>
+
+            <div class="hero-photo-frame hero-photo-shifted">
+                <span class="star-decor" style="top: -15px; left: -15px;">✦</span>
+                <span class="star-decor" style="bottom: 18px; right: -15px;">✦</span>
+                <img src="satu.png" alt="Happy 21 Birthday">
+                <div class="polaroid-bottom-21">21</div>
+            </div>
+
+            <div class="hero-bottom-info">
+                <div class="name-tag">to my love</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 2: KUE TINGKAT DUA DI KIRI + KALENDER DESEMBER 2026 & "its your day!" DI KANAN -->
+    <section class="bg-maroon-main">
+        <div class="container slide2-split-layout reveal">
+
+            <!-- Kolom Kiri: Kue Tingkat Dua & 3 Lilin Interaktif -->
+            <div class="cake-column">
+                <p class="cake-instruction" id="cakeInstruction">klik lilin nya</p>
+
+                <div class="cake-scene tier-cake-scene">
+                    <div class="candles-row tier-candles-row">
+                        <div class="candle-unit" onclick="toggleCandle(this)" title="klik lilin nya">
+                            <div class="flame-wrap">
+                                <div class="flame"></div>
+                                <div class="smoke"></div>
+                            </div>
+                            <div class="candle-stick candle-blue"></div>
+                        </div>
+
+                        <div class="candle-unit candle-tall" onclick="toggleCandle(this)" title="klik lilin nya">
+                            <div class="flame-wrap">
+                                <div class="flame"></div>
+                                <div class="smoke"></div>
+                            </div>
+                            <div class="candle-stick candle-blue"></div>
+                        </div>
+
+                        <div class="candle-unit" onclick="toggleCandle(this)" title="klik lilin nya">
+                            <div class="flame-wrap">
+                                <div class="flame"></div>
+                                <div class="smoke"></div>
+                            </div>
+                            <div class="candle-stick candle-blue"></div>
+                        </div>
+                    </div>
+
+                    <div class="two-tier-cake">
+                        <div class="cake-tier-top">
+                            <div class="tier-frosting tier-frosting-top">
+                                <span class="drip d1"></span>
+                                <span class="drip d2"></span>
+                                <span class="drip d3"></span>
+                                <span class="sprinkle s1"></span>
+                                <span class="sprinkle s2"></span>
+                                <span class="sprinkle s3"></span>
+                                <span class="sprinkle s4"></span>
+                                <span class="sprinkle s5"></span>
+                                <span class="sprinkle s6"></span>
+                            </div>
+                            <div class="tier-sponge tier-sponge-top"></div>
+                        </div>
+
+                        <div class="cake-tier-bottom">
+                            <div class="tier-frosting tier-frosting-bottom">
+                                <span class="drip b1"></span>
+                                <span class="drip b2"></span>
+                                <span class="drip b3"></span>
+                                <span class="drip b4"></span>
+                                <span class="sprinkle sp1"></span>
+                                <span class="sprinkle sp2"></span>
+                                <span class="sprinkle sp3"></span>
+                                <span class="sprinkle sp4"></span>
+                                <span class="sprinkle sp5"></span>
+                                <span class="sprinkle sp6"></span>
+                                <span class="sprinkle sp7"></span>
+                            </div>
+                            <div class="tier-sponge tier-sponge-bottom"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Kalender Desember 2026 & Tulisan "its your day!" -->
+            <div class="calendar-column">
+                <div class="calendar-card">
+                    <div class="calendar-header">
+                        <span class="calendar-month">DESEMBER</span>
+                        <span class="calendar-year">2026</span>
+                    </div>
+                    <div class="calendar-days-label">
+                        <span>MIN</span><span>SEN</span><span>SEL</span><span>RAB</span><span>KAM</span><span>JUM</span><span>SAB</span>
+                    </div>
+                    <div class="calendar-dates">
+                        <span class="empty"></span><span class="empty"></span>
+                        <span>1</span><span>2</span><span>3</span>
+                        <span class="circled-date">4</span>
+                        <span>5</span>
+
+                        <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+                        <span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+                        <span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+                        <span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+                        <span class="empty"></span><span class="empty"></span>
+                    </div>
+                </div>
+
+                <div class="its-your-day-text">its your day!</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SLIDE 3: SURAT DI ATAS AMPLOP KRAFT & HATI MERAH TUA -->
+    <section class="bg-maroon-main">
+        <div class="container letter-slide-wrapper reveal" id="letterSlide3">
+            <div class="kraft-letter-stage">
+                <div class="kraft-envelope-back"></div>
+
+                <div class="kraft-letter-card">
+                    <div class="kraft-heart-sticker" aria-hidden="true">❤</div>
+
+                    <div class="kraft-letter-body">
+                        <p class="letter-line letter-greeting">happy birthday sayang</p>
+                        <p class="letter-line">semoga diumur yang sekarang kamu bisa menjadi pribadi yang lebih baik lagi, selalu dikelilingi hal-hal baik, sehat selalu panjang umur dan semoga apa yang kamu impikan bisa terwujud ya.</p>
+                        <p class="letter-line">maaf aku blom bisa ngasih banyak ke kamu aku banyak kurang nya, tapi makasih banyak karna kamu selalu bisa ngertiin semua kemauan aku.</p>
+                        <p class="letter-line letter-closing">semoga kita bisa sama sama terus ya, i love u more sayang <span class="red-heart">❤</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 4: FAVORITE MOMENT -->
+    <section class="bg-maroon-main">
+        <div class="container reveal">
+            <div class="section-heading">
+                <h2 class="favorite-moment-title">favorite moment</h2>
+            </div>
+
+            <div class="polaroid-strip">
+                <div class="polaroid-card">
+                    <img src="moment1.jpg" alt="Moment 1">
+                </div>
+                <div class="polaroid-card">
+                    <img src="moment2.jpg" alt="Moment 2">
+                </div>
+                <div class="polaroid-card">
+                    <img src="moment3.jpg" alt="Moment 3">
+                </div>
+                <div class="polaroid-card">
+                    <img src="moment4.jpg" alt="Moment 4">
+                </div>
+            </div>
+
+            <div class="favorite-footer-note">
+                <p class="favorite-note-line">maaf ini masih belom sempurna, aku harap kamu suka ya</p>
+                <p class="favorite-note-line favorite-note-second">semoga di 4 Desember seterusnya masih tetap aku orangnya</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 5: BOTOL SHAKE KELUAR NOTES -->
+    <section class="bg-maroon-main">
+        <div class="container bottle-notes-wrapper reveal">
+            <p class="bottle-subhint">shake the bottle</p>
+
+            <div class="bottle-stage">
+                <!-- Botol Interaktif Lebih Besar & Banyak Isi Mini Notes -->
+                <div class="wish-bottle" id="wishBottle" onclick="shakeBottle()" role="button" tabindex="0" aria-label="shake the bottle">
+                    <div class="bottle-cork"></div>
+                    <div class="bottle-neck"></div>
+                    <div class="bottle-body">
+                        <div class="bottle-shine"></div>
+                        <div class="bottle-mini-notes" aria-hidden="true">
+                            <span class="mini-note mn1"></span>
+                            <span class="mini-note mn2"></span>
+                            <span class="mini-note mn3"></span>
+                            <span class="mini-note mn4"></span>
+                            <span class="mini-note mn5"></span>
+                            <span class="mini-note mn6"></span>
+                            <span class="mini-note mn7"></span>
+                            <span class="mini-note mn8"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kertas Note: Awalnya Tersembunyi Sampai Botol Di-shake -->
+                <div class="popped-note-card" id="poppedNoteCard" style="display: none;">
+                    <div class="popped-note-pin" aria-hidden="true">✦</div>
+                    <div class="popped-note-title" id="poppedNoteTitle"></div>
+                    <p class="popped-note-text" id="poppedNoteText"></p>
+                    <button type="button" class="bottle-shake-btn" onclick="shakeBottle()">Shake lagi ↻</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        Made with love for your 21st birthday ♥
+    </footer>
+
+    <!-- Menghubungkan ke file script.js -->
+    <script src="script.js"></script>
+</body>
+</html>

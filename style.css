@@ -1,0 +1,1328 @@
+:root {
+    --burgundy: #59171e;
+    --burgundy-dark: #380b10;
+    --cream: #f4f1ea;
+    --cream-dark: #e6e0d4;
+    --text-dark: #2c1a1d;
+    --text-light: #fdfbf7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #5a141b;
+    background-image:
+        radial-gradient(circle at 50% 35%, rgba(145, 28, 40, 0.32) 0%, rgba(36, 5, 9, 0.72) 100%),
+        repeating-linear-gradient(
+            45deg,
+            rgba(255, 255, 255, 0.015) 0px,
+            rgba(255, 255, 255, 0.015) 2px,
+            transparent 2px,
+            transparent 6px
+        );
+    background-attachment: fixed;
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+
+body.locked {
+    overflow: hidden;
+}
+
+/* ================= EFEK HUJAN LOVE JATUH KE BAWAH DI BACKGROUND ================= */
+.bg-rain-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.rain-heart {
+    position: absolute;
+    top: -40px;
+    color: rgba(255, 224, 228, 0.26);
+    user-select: none;
+    animation: heartRainFall linear infinite;
+}
+
+@keyframes heartRainFall {
+    0% {
+        transform: translate3d(0, -30px, 0) rotate(var(--start-rot, -8deg));
+        opacity: 0;
+    }
+    12% {
+        opacity: var(--max-opacity, 0.28);
+    }
+    88% {
+        opacity: var(--max-opacity, 0.28);
+    }
+    100% {
+        transform: translate3d(var(--sway-x, 24px), 108vh, 0) rotate(var(--end-rot, 14deg));
+        opacity: 0;
+    }
+}
+
+/* ================= EFEK BINTANG BERKILAU KEDIP-KEDIP DI BACKGROUND ================= */
+.bg-twinkle-stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.twinkle-star {
+    position: absolute;
+    color: #fff6e5;
+    user-select: none;
+    line-height: 1;
+    animation: starTwinkleGlow var(--twinkle-dur, 2.8s) ease-in-out infinite;
+    animation-delay: var(--twinkle-delay, 0s);
+}
+
+@keyframes starTwinkleGlow {
+    0%, 100% {
+        opacity: 0.14;
+        transform: scale(0.75) rotate(0deg);
+        text-shadow: 0 0 2px rgba(255, 246, 229, 0.2);
+    }
+    50% {
+        opacity: var(--max-star-opacity, 0.85);
+        transform: scale(1.22) rotate(18deg);
+        text-shadow:
+            0 0 8px rgba(255, 240, 210, 0.9),
+            0 0 16px rgba(255, 210, 165, 0.55);
+    }
+}
+
+/* ================= LAYAR PEMBUKA: AMPLOP STIKER KREM SEGEL MERAH ================= */
+.envelope-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: var(--cream);
+    background-image:
+        radial-gradient(rgba(89, 23, 30, 0.05) 1px, transparent 0),
+        radial-gradient(rgba(89, 23, 30, 0.04) 1px, transparent 0);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+
+.envelope-overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.envelope-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.sticker-envelope {
+    position: relative;
+    width: 310px;
+    height: 205px;
+    background: #e5dec9;
+    border: 8px solid #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.22);
+    transition: transform 0.35s ease;
+    animation: gentleWiggle 2.5s ease-in-out infinite;
+}
+
+.sticker-envelope:hover {
+    transform: scale(1.05);
+}
+
+.sticker-envelope.opened {
+    animation: none;
+    transform: scale(1.06);
+}
+
+@keyframes gentleWiggle {
+    0%, 100% { transform: rotate(-1.5deg) translateY(0); }
+    50% { transform: rotate(1.5deg) translateY(-6px); }
+}
+
+.env-back {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        #dfd6be,
+        #dfd6be 3px,
+        #e8e0ca 3px,
+        #e8e0ca 6px
+    );
+    border-radius: 3px;
+}
+
+.env-letter-preview {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 15px;
+    height: 155px;
+    background: #fffdf9;
+    border: 1px solid #d4c8b0;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 22px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.3rem;
+    color: var(--burgundy);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.7s ease 0.25s;
+    z-index: 2;
+}
+
+.sticker-envelope.opened .env-letter-preview {
+    transform: translateY(-65px);
+}
+
+.env-flap-left {
+    position: absolute;
+    inset: 0;
+    background: #d5cbb2;
+    clip-path: polygon(0 0, 52% 52%, 0 100%);
+    z-index: 3;
+}
+
+.env-flap-right {
+    position: absolute;
+    inset: 0;
+    background: #cfc4a9;
+    clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    z-index: 3;
+}
+
+.env-flap-bottom {
+    position: absolute;
+    inset: 0;
+    background: #ded5bc;
+    clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+    border-top: 2px solid #b5a98e;
+    z-index: 4;
+}
+
+.env-flap-top {
+    position: absolute;
+    inset: 0;
+    background: #e7dfc8;
+    clip-path: polygon(0 0, 100% 0, 50% 56%);
+    transform-origin: top center;
+    transition: transform 0.6s ease;
+    z-index: 5;
+    filter: drop-shadow(0 3px 3px rgba(92, 80, 58, 0.35));
+}
+
+.sticker-envelope.opened .env-flap-top {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.env-heart-seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -46%);
+    font-size: 3.6rem;
+    color: #b51212;
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+    z-index: 6;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    line-height: 1;
+}
+
+.sticker-envelope.opened .env-heart-seal {
+    transform: translate(-50%, -46%) scale(0);
+    opacity: 0;
+}
+
+.tap-envelope-hint {
+    margin-top: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--burgundy);
+    letter-spacing: 0.5px;
+    animation: pulseHint 1.8s ease-in-out infinite;
+}
+
+@keyframes pulseHint {
+    0%, 100% { opacity: 0.65; }
+    50% { opacity: 1; }
+}
+
+/* ================= LOVE BESAR PENUH SATU LAYAR SAAT AMPLOP DIBUKA ================= */
+.hearts-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10000;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    color: #b51212;
+    animation: bigHeartBurst ease-out forwards;
+    user-select: none;
+    filter: drop-shadow(0 8px 16px rgba(89, 23, 30, 0.25));
+}
+
+@keyframes bigHeartBurst {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.25) rotate(0deg);
+    }
+    20% {
+        opacity: 0.95;
+    }
+    75% {
+        opacity: 0.9;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--drift-x), var(--drift-y)) scale(var(--target-scale)) rotate(var(--rot));
+    }
+}
+
+/* ================= BACKGROUND MAROON MENYATU SEMUA SLIDE ================= */
+.bg-maroon-main {
+    background: transparent;
+    color: var(--text-light);
+}
+
+section {
+    min-height: 100vh;
+    padding: 80px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.container {
+    max-width: 1050px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= SLIDE 1: HERO COVER ================= */
+.hero-center-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding-top: 32px;
+}
+
+@keyframes floatTitle {
+    0%, 100% {
+        transform: rotate(-2deg) translateY(0px);
+    }
+    50% {
+        transform: rotate(2deg) translateY(-10px);
+    }
+}
+
+.hero-top-title {
+    margin-bottom: 14px;
+    z-index: 3;
+}
+
+.hero-floating-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4.8rem;
+    font-weight: 400;
+    color: var(--cream);
+    text-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.7),
+        0 0 2px rgba(255, 255, 255, 0.4);
+    letter-spacing: 2px;
+    line-height: 1.1;
+    user-select: none;
+    display: inline-block;
+    animation: floatTitle 3s ease-in-out infinite;
+}
+
+.hero-photo-shifted {
+    margin-top: 14px;
+}
+
+.hero-photo-frame {
+    position: relative;
+    background: var(--cream);
+    padding: 14px 14px 12px 14px;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    width: 285px;
+    max-width: 82vw;
+    z-index: 1;
+    transition: transform 0.3s ease;
+}
+
+.hero-photo-frame:hover {
+    transform: scale(1.03);
+}
+
+.hero-photo-frame img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    background-color: #3f0e13;
+}
+
+.polaroid-bottom-21 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.35rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--burgundy);
+    text-align: center;
+    padding-top: 10px;
+    padding-bottom: 4px;
+    letter-spacing: 2px;
+}
+
+.star-decor {
+    position: absolute;
+    color: var(--cream);
+    font-size: 24px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+    z-index: 3;
+}
+
+.hero-bottom-info {
+    margin-top: 20px;
+}
+
+.hero-bottom-info .name-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-style: italic;
+    color: #f3d5d8;
+    letter-spacing: 1px;
+}
+
+/* ================= SLIDE 2: KUE TINGKAT DUA DI KIRI + KALENDER & ITS YOUR DAY DI KANAN ================= */
+.slide2-split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+    justify-items: center;
+}
+
+.cake-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.cake-instruction {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--burgundy);
+    margin-bottom: 18px;
+    background: rgba(255, 250, 242, 0.92);
+    padding: 6px 18px;
+    border-radius: 20px;
+    border: 1px dashed rgba(89, 23, 30, 0.35);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease;
+}
+
+.cake-scene {
+    position: relative;
+    width: 300px;
+    padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.candles-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 24px;
+    position: relative;
+    z-index: 6;
+    margin-bottom: -10px;
+}
+
+.candle-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.candle-unit:hover {
+    transform: translateY(-3px);
+}
+
+.candle-tall .candle-stick {
+    height: 68px;
+}
+
+.flame-wrap {
+    position: relative;
+    width: 24px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-bottom: 1px;
+}
+
+.flame {
+    width: 13px;
+    height: 21px;
+    background: radial-gradient(circle at 50% 70%, #fff7b2 15%, #ffbe3b 55%, #f27d24 100%);
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    box-shadow: 0 0 12px rgba(255, 190, 59, 0.85), 0 0 22px rgba(242, 125, 36, 0.45);
+    transform-origin: bottom center;
+    animation: flickerFlame 0.45s ease-in-out infinite alternate;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 2;
+}
+
+@keyframes flickerFlame {
+    0% { transform: scale(1) rotate(-3deg); }
+    100% { transform: scale(1.08, 0.94) rotate(3deg); }
+}
+
+/* Efek bekas api saat lilin mati */
+.wick-char {
+    position: absolute;
+    bottom: 0;
+    width: 3px;
+    height: 7px;
+    background: #2b1d1b;
+    border-radius: 2px 2px 0 0;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    z-index: 2;
+}
+
+.ember-glow {
+    position: absolute;
+    bottom: 4px;
+    width: 7px;
+    height: 5px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ff9e44 20%, #d92b1e 85%, transparent 100%);
+    box-shadow: 0 0 8px rgba(255, 102, 36, 0.85);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.smoke {
+    position: absolute;
+    bottom: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(220, 210, 210, 0.75) 0%, rgba(220, 210, 210, 0) 75%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.candle-unit.blown .flame {
+    opacity: 0;
+    transform: scale(0.1);
+    animation: none;
+}
+
+.candle-unit.blown .wick-char {
+    opacity: 1;
+}
+
+.candle-unit.blown .ember-glow {
+    animation: emberFade 1.5s ease-out forwards;
+}
+
+.candle-unit.blown .smoke {
+    animation: riseSmoke 1.6s ease-out forwards;
+}
+
+@keyframes emberFade {
+    0% { opacity: 1; transform: scale(1.2); }
+    60% { opacity: 0.55; transform: scale(0.9); }
+    100% { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes riseSmoke {
+    0% { opacity: 0.7; transform: translate(0, 0) scale(0.65); }
+    100% { opacity: 0; transform: translate(12px, -40px) scale(2.4); }
+}
+
+.candle-stick {
+    width: 15px;
+    height: 54px;
+    border-radius: 6px 6px 3px 3px;
+    border: 1.5px solid rgba(115, 132, 165, 0.45);
+    box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.08), 0 3px 6px rgba(0, 0, 0, 0.12);
+}
+
+.candle-blue {
+    background: repeating-linear-gradient(
+        -32deg,
+        #9db8df,
+        #9db8df 5px,
+        #f7efe4 5px,
+        #f7efe4 10px
+    );
+}
+
+.two-tier-cake {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.38));
+}
+
+.cake-tier-top {
+    position: relative;
+    width: 176px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 4;
+}
+
+.cake-tier-bottom {
+    position: relative;
+    width: 256px;
+    margin-top: -10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 3;
+}
+
+.tier-frosting {
+    position: relative;
+    border-radius: 50% 50% 24% 24% / 44% 44% 16% 16%;
+    background:
+        radial-gradient(circle at 25% 30%, rgba(255, 255, 255, 0.45) 0%, transparent 55%),
+        linear-gradient(180deg, #f8bac4 0%, #ee9aa8 75%, #df8292 100%);
+    border: 1.5px solid rgba(196, 108, 124, 0.4);
+    z-index: 3;
+}
+
+.tier-frosting-top {
+    width: 176px;
+    height: 58px;
+}
+
+.tier-frosting-bottom {
+    width: 256px;
+    height: 76px;
+}
+
+.tier-sponge {
+    background:
+        radial-gradient(circle at 30% 45%, rgba(224, 154, 122, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 75% 65%, rgba(224, 154, 122, 0.22) 0%, transparent 40%),
+        linear-gradient(90deg, #f5cfa9 0%, #fce8cc 28%, #fff1dc 52%, #f8d7b2 80%, #ebb98e 100%);
+    border-left: 1.5px solid rgba(186, 134, 104, 0.35);
+    border-right: 1.5px solid rgba(186, 134, 104, 0.35);
+    z-index: 2;
+}
+
+.tier-sponge-top {
+    width: 162px;
+    height: 76px;
+    margin-top: -22px;
+    border-radius: 0 0 14px 14px;
+}
+
+.tier-sponge-bottom {
+    width: 238px;
+    height: 102px;
+    margin-top: -28px;
+    border-radius: 0 0 28px 28px;
+    border-bottom: 2px solid rgba(186, 134, 104, 0.4);
+}
+
+.drip {
+    position: absolute;
+    bottom: -18px;
+    width: 16px;
+    height: 24px;
+    background: linear-gradient(180deg, #ee9aa8 0%, #e38797 100%);
+    border-radius: 0 0 12px 12px;
+    z-index: 3;
+}
+
+.d1 { left: 26px; height: 22px; }
+.d2 { left: 78px; height: 32px; width: 18px; }
+.d3 { right: 30px; height: 20px; }
+
+.b1 { left: 32px; height: 28px; width: 18px; }
+.b2 { left: 86px; height: 20px; width: 16px; }
+.b3 { left: 158px; height: 42px; width: 19px; }
+.b4 { right: 34px; height: 26px; width: 17px; }
+
+.sprinkle {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 1px 2px rgba(155, 78, 92, 0.25);
+    z-index: 4;
+}
+
+.s1 { top: 14px; left: 24px; }
+.s2 { top: 20px; left: 68px; width: 6px; height: 6px; }
+.s3 { top: 12px; left: 118px; }
+.s4 { top: 26px; right: 24px; width: 6px; height: 6px; }
+.s5 { top: 34px; left: 45px; width: 5px; height: 5px; }
+.s6 { top: 32px; right: 56px; }
+
+.sp1 { top: 16px; left: 28px; }
+.sp2 { top: 26px; left: 74px; width: 6px; height: 6px; }
+.sp3 { top: 14px; left: 124px; }
+.sp4 { top: 22px; left: 176px; width: 8px; height: 8px; }
+.sp5 { top: 16px; right: 26px; width: 6px; height: 6px; }
+.sp6 { top: 40px; left: 104px; width: 6px; height: 6px; }
+.sp7 { top: 42px; right: 66px; }
+
+.calendar-column {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendar-card {
+    background: #fff;
+    color: var(--text-dark);
+    width: 340px;
+    max-width: 92vw;
+    margin: 0 auto 24px;
+    padding: 18px 20px 22px;
+    border: 1px solid rgba(89, 23, 30, 0.18);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+    transform: rotate(-1.5deg);
+    transition: transform 0.3s ease;
+}
+.calendar-card:hover {
+    transform: rotate(0deg);
+}
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--burgundy);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+.calendar-month {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+    color: var(--burgundy);
+}
+.calendar-year {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #6b4c50;
+    letter-spacing: 1.5px;
+}
+.calendar-days-label,
+.calendar-dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+}
+.calendar-days-label span {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--burgundy);
+    padding-bottom: 6px;
+}
+.calendar-dates span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: var(--text-dark);
+}
+.calendar-dates span.empty {
+    visibility: hidden;
+}
+.calendar-dates span.circled-date {
+    color: var(--burgundy);
+    font-weight: 700;
+}
+.calendar-dates span.circled-date::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 2.5px solid #9e1b24;
+    border-radius: 52% 48% 50% 50% / 46% 54% 46% 54%;
+    transform: rotate(-8deg);
+    pointer-events: none;
+}
+
+@keyframes floatMaroon {
+    0%, 100% { transform: rotate(-3deg) translateY(0px); }
+    50% { transform: rotate(2deg) translateY(-10px); }
+}
+
+.its-your-day-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4.5rem;
+    font-weight: 400;
+    color: var(--cream);
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+    letter-spacing: 2px;
+    margin-top: 8px;
+    display: inline-block;
+    animation: floatMaroon 3s ease-in-out infinite;
+}
+
+/* ================= SLIDE 3: SURAT AMPLOP KRAFT & HATI MERAH TUA ================= */
+.letter-slide-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 10px;
+}
+
+.kraft-letter-stage {
+    position: relative;
+    width: 560px;
+    max-width: 95vw;
+    padding-top: 38px;
+    padding-bottom: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.kraft-envelope-back {
+    position: absolute;
+    top: 4px;
+    width: 390px;
+    max-width: 82vw;
+    height: 330px;
+    background:
+        radial-gradient(circle at 25% 30%, rgba(255, 238, 205, 0.25) 0%, transparent 55%),
+        repeating-linear-gradient(
+            35deg,
+            rgba(110, 74, 38, 0.08) 0px,
+            rgba(110, 74, 38, 0.08) 2px,
+            transparent 2px,
+            transparent 6px
+        ),
+        linear-gradient(155deg, #c99b63 0%, #b38249 55%, #9b6c36 100%);
+    border-radius: 8px;
+    transform: rotate(-16deg);
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.42);
+    z-index: 1;
+}
+
+.kraft-envelope-back::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 155px;
+    background: linear-gradient(180deg, #a8763e 0%, #bf8e55 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 88%);
+    border-bottom: 1px solid rgba(72, 45, 18, 0.25);
+}
+
+.kraft-letter-card {
+    position: relative;
+    width: 520px;
+    max-width: 94vw;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(255, 253, 248, 0.65) 0%, rgba(226, 209, 178, 0.35) 100%),
+        linear-gradient(180deg, #efe5cf 0%, #e7d9be 100%);
+    border-radius: 4px;
+    padding: 46px 34px 36px;
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+    z-index: 2;
+}
+
+.kraft-heart-sticker {
+    position: absolute;
+    top: -28px;
+    left: 34%;
+    transform: translateX(-50%) rotate(-10deg);
+    font-size: 4.1rem;
+    line-height: 1;
+    color: #5a1316;
+    filter:
+        drop-shadow(0 0 2px #fff9ee)
+        drop-shadow(0 5px 8px rgba(0, 0, 0, 0.32));
+    z-index: 4;
+    user-select: none;
+}
+
+.kraft-letter-body {
+    color: #2b191b;
+    text-align: left;
+    opacity: 1;
+}
+
+.letter-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.32rem;
+    font-weight: 600;
+    line-height: 1.72;
+    margin-bottom: 14px;
+    letter-spacing: 0.2px;
+    opacity: 1;
+    color: #2b191b;
+}
+
+.letter-line:last-child {
+    margin-bottom: 0;
+}
+
+.letter-greeting {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--burgundy);
+    margin-bottom: 12px;
+    opacity: 1;
+}
+
+.letter-closing {
+    font-weight: 700;
+    color: var(--burgundy);
+    opacity: 1;
+}
+
+.red-heart {
+    color: #c41218;
+    font-variant-emoji: text;
+    display: inline-block;
+}
+
+@keyframes letterGentleFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+.kraft-letter-card .letter-line {
+    opacity: 1;
+    animation: letterGentleFloat 3.2s ease-in-out infinite;
+}
+
+.kraft-letter-card .letter-line:nth-child(1) { animation-delay: 0s; }
+.kraft-letter-card .letter-line:nth-child(2) { animation-delay: 0.35s; }
+.kraft-letter-card .letter-line:nth-child(3) { animation-delay: 0.7s; }
+.kraft-letter-card .letter-line:nth-child(4) { animation-delay: 1.05s; }
+
+/* ================= SLIDE 4: FAVORITE MOMENT ================= */
+.section-heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.favorite-moment-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.3rem;
+    font-weight: 700;
+    color: var(--cream);
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    letter-spacing: 1px;
+}
+
+.polaroid-strip {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.polaroid-card {
+    background: #fff;
+    padding: 12px 12px 24px 12px;
+    width: 210px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    color: var(--text-dark);
+    transition: transform 0.3s ease;
+}
+
+.polaroid-card:nth-child(1) { transform: rotate(-4deg); }
+.polaroid-card:nth-child(2) { transform: rotate(2deg) translateY(-10px); }
+.polaroid-card:nth-child(3) { transform: rotate(-2deg); }
+.polaroid-card:nth-child(4) { transform: rotate(4deg) translateY(-5px); }
+
+.polaroid-card:hover {
+    transform: scale(1.08) rotate(0deg) !important;
+    z-index: 10;
+}
+
+.polaroid-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.favorite-footer-note {
+    max-width: 680px;
+    margin: 44px auto 0;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: #f6e3e6;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.favorite-note-line {
+    line-height: 1.65;
+    margin-bottom: 10px;
+}
+
+.favorite-note-second {
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+/* ================= SLIDE 5: BOTOL SHAKE KELUAR NOTES ================= */
+.bottle-notes-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.bottle-subhint {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.1rem;
+    color: var(--cream);
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+}
+
+.bottle-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+    max-width: 540px;
+}
+
+/* Botol Diperbesar */
+.wish-bottle {
+    position: relative;
+    width: 176px;
+    height: 274px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.25s ease;
+}
+
+.wish-bottle:hover {
+    transform: translateY(-4px);
+}
+
+.bottle-cork {
+    width: 56px;
+    height: 34px;
+    background: linear-gradient(90deg, #a67544 0%, #c89662 50%, #966637 100%);
+    border-radius: 6px 6px 3px 3px;
+    border: 1.5px solid rgba(62, 37, 14, 0.45);
+    z-index: 3;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+.bottle-neck {
+    width: 70px;
+    height: 42px;
+    margin-top: -3px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0.24));
+    border-left: 2px solid rgba(255, 250, 245, 0.55);
+    border-right: 2px solid rgba(255, 250, 245, 0.45);
+    z-index: 2;
+}
+
+.bottle-body {
+    position: relative;
+    width: 166px;
+    height: 202px;
+    margin-top: -2px;
+    border-radius: 32px 32px 28px 28px;
+    background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.28), transparent 55%),
+        linear-gradient(160deg, rgba(244, 241, 234, 0.22) 0%, rgba(138, 33, 45, 0.34) 100%);
+    border: 2px solid rgba(255, 248, 240, 0.55);
+    box-shadow:
+        inset 0 0 22px rgba(255, 255, 255, 0.14),
+        0 18px 34px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.bottle-shine {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    width: 18px;
+    height: 150px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.28);
+    transform: rotate(-4deg);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Isi Mini Notes Lebih Banyak di Dalam Botol */
+.bottle-mini-notes {
+    position: relative;
+    width: 100%;
+    height: 112px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.mini-note {
+    position: absolute;
+    width: 34px;
+    height: 24px;
+    border-radius: 3px;
+    background: #f6eedc;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.mn1 { left: 16px; bottom: 8px; transform: rotate(-18deg); background: #f7eedb; }
+.mn2 { left: 46px; bottom: 12px; transform: rotate(11deg); background: #efe1c6; }
+.mn3 { left: 82px; bottom: 7px; transform: rotate(-8deg); background: #fae4e7; }
+.mn4 { right: 16px; bottom: 10px; transform: rotate(16deg); background: #f5ebd6; }
+.mn5 { left: 26px; bottom: 32px; transform: rotate(14deg); background: #fae4e7; }
+.mn6 { left: 64px; bottom: 34px; transform: rotate(-14deg); background: #f7eedb; }
+.mn7 { right: 24px; bottom: 33px; transform: rotate(-6deg); background: #efe1c6; }
+.mn8 { left: 52px; bottom: 56px; transform: rotate(6deg); background: #fff8ea; }
+
+/* Animasi Goyangan Botol (Shake) */
+@keyframes bottleShakeAnim {
+    0%   { transform: rotate(0deg) translateX(0); }
+    15%  { transform: rotate(-14deg) translateX(-10px); }
+    30%  { transform: rotate(14deg) translateX(10px); }
+    45%  { transform: rotate(-12deg) translateX(-8px); }
+    60%  { transform: rotate(12deg) translateX(8px); }
+    75%  { transform: rotate(-7deg) translateX(-4px); }
+    90%  { transform: rotate(6deg) translateX(4px); }
+    100% { transform: rotate(0deg) translateX(0); }
+}
+
+.wish-bottle.shaking {
+    animation: bottleShakeAnim 0.75s ease-in-out;
+}
+
+/* Kartu Note yang Keluar (Baru Tampil Setelah Botol Di-shake) */
+.popped-note-card {
+    width: 100%;
+    max-width: 460px;
+    background: linear-gradient(180deg, #f6ede0 0%, #eadbc2 100%);
+    color: #2b191b;
+    border-radius: 6px;
+    padding: 28px 24px 22px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
+    position: relative;
+    text-align: center;
+}
+
+.popped-note-card.note-pop {
+    animation: notePopOut 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes notePopOut {
+    0% {
+        opacity: 0.35;
+        transform: translateY(-22px) scale(0.94) rotate(-2deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+}
+
+.popped-note-pin {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--burgundy);
+    color: var(--cream);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Judul Note di Tengah */
+.popped-note-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--burgundy);
+    text-align: center;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+}
+
+/* Kata-kata di Bawah Judul Note */
+.popped-note-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.32rem;
+    font-weight: 600;
+    line-height: 1.65;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.bottle-shake-btn {
+    background: var(--burgundy);
+    color: var(--cream);
+    border: none;
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.bottle-shake-btn:hover {
+    background: var(--burgundy-dark);
+    transform: scale(1.04);
+}
+
+footer {
+    background: rgba(36, 5, 9, 0.65);
+    color: var(--cream);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 2;
+    border: none;
+}
+
+@media (max-width: 850px) {
+    .slide2-split-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .hero-floating-title {
+        font-size: 3.6rem;
+    }
+    .its-your-day-text {
+        font-size: 3.3rem;
+    }
+    .kraft-letter-card {
+        padding: 42px 22px 28px;
+    }
+    .kraft-heart-sticker {
+        left: 30%;
+        font-size: 3.4rem;
+        top: -22px;
+    }
+    .letter-line {
+        font-size: 1.15rem;
+        line-height: 1.65;
+    }
+    .letter-greeting {
+        font-size: 1.35rem;
+    }
+    .favorite-moment-title {
+        font-size: 2.6rem;
+    }
+    .favorite-footer-note {
+        font-size: 1.15rem;
+        padding: 0 10px;
+    }
+    .bottle-subhint {
+        font-size: 2.5rem;
+    }
+}
